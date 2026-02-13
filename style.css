@@ -1,0 +1,193 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at center, #1a0033, #000);
+  color: white;
+}
+
+/* ⭐ Stars */
+#stars::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: url("kakai.png");
+  animation: moveStars 60s linear infinite;
+  opacity: 0.4;
+}
+
+@keyframes moveStars {
+  from { transform: translateY(0); }
+  to { transform: translateY(-1000px); }
+}
+
+/* Envelope */
+.envelope {
+  background: white;
+  color: black;
+  width: 90vw;           /* responsive width */
+  max-width: 400px;      /* limit on desktop */
+  aspect-ratio: 4 / 3;   /* keeps shape */
+  border-radius: 15px;
+  box-shadow: 0 20px 50px rgba(255,0,150,0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  z-index: 10;
+  padding: 20px;
+}
+
+
+.card {
+  display: none;
+  text-align: center;
+  padding: 20px;
+}
+
+.bouquet {
+  margin-bottom: 10px;
+  animation: floatBouquet 2s ease-in-out infinite alternate;
+}
+
+@keyframes floatBouquet {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+.yes {
+  background: #ff2e63;
+  color: white;
+}
+
+.no {
+  background: #ccc;
+}
+
+.success {
+  display: none;
+  color: #ff2e63;
+  margin-top: 10px;
+}
+
+/* 💌 Love Letter Slide */
+.love-letter {
+  display: none;
+  margin-top: 15px;
+  background: #fff0f5;
+  padding: 10px;
+  border-radius: 10px;
+  animation: slideUp 1s ease forwards;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ✨ Glitter */
+.glitter {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  animation: sparkle 2s linear infinite;
+}
+
+@keyframes sparkle {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* 💕 Hearts */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+  to {
+    transform: translate(var(--x), var(--y));
+    opacity: 0;
+  }
+}
+
+/* 🎆 Fireworks canvas */
+#fireworks {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Romantic Loader */
+#romanticLoader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, #ff2e63, #1a0033);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.loader-content {
+  font-size: 24px;
+  color: white;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+h2 {
+  font-size: clamp(18px, 4vw, 28px);
+}
+
+button {
+  font-size: clamp(14px, 3vw, 18px);
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  .envelope {
+    width: 95vw;
+  }
+
+  .loader-content {
+    font-size: 18px;
+  }
+}

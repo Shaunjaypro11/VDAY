@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galaxy Valentine 💖</title>
+ <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<canvas id="fireworks"></canvas>
+<div id="stars"></div>
+<div id="glitter-container"></div>
+
+<div class="envelope" onclick="openCard()">
+  <p id="openText">💌 Open My Heart</p>
+
+  <div class="card" id="card">
+
+    <!-- 🌹 SVG Bouquet -->
+    <div class="bouquet">
+      <svg viewBox="0 0 200 200" width="150">
+        <circle cx="100" cy="70" r="30" fill="#ff2e63">
+          <animate attributeName="r" values="28;32;28" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="70" cy="100" r="25" fill="#ff4f81"/>
+        <circle cx="130" cy="100" r="25" fill="#ff4f81"/>
+        <rect x="95" y="100" width="10" height="60" fill="green"/>
+      </svg>
+    </div>
+
+    <h2>Will You Be My Valentine? 💖</h2>
+
+    <div class="buttons">
+      <button class="yes" onclick="sayYes(event)">Yes ❤️</button>
+      <button class="no" id="noBtn" onmouseover="moveNo()">No 😅</button>
+    </div>
+
+    <!-- 💌 Love Letter -->
+    <div class="love-letter" id="loveLetter">
+      My heart shines brighter than the stars  
+      when I'm with you 🌟💖
+    </div>
+
+    <div class="success" id="successMsg">
+      You just unlocked my galaxy of love 🌌💘
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
